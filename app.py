@@ -146,7 +146,7 @@ st.markdown("<p class='institute'>This initiative is implemented as a part of DB
 st.markdown("---")
 
 # Instructions
-with st.expander("ℹ️ How to Use JSSEchoMiner", expanded=False):
+with st.expander("ℹ️ How to Use AI EchoMiner", expanded=False):
     st.markdown("""
     **Steps:**
     1. Click on **Browse files** to select one or more echo report PDF files
@@ -336,8 +336,9 @@ if run_button:
 st.markdown("---")
 st.markdown("""
     <div class='footer'>
-        <p><strong>JSSEchoMiner v1.0</strong></p>
+        <p><strong>AI EchoMiner v1.0</strong></p>
         <p>Developed at JSS Academy of Higher Education and Research, Mysuru</p>
+        <p>This tool is conceptualized and visualized as a part of DBT-BUILDER Project, JSS AHER, Mysore funded by the Department of Biotechnology, Govt. of India.</p>
         <p>For research purposes only. Ensure compliance with institutional data policies.</p>
         <p style='margin-top: 10px;'>© 2025 JSS Academy of Higher Education and Research</p>
     </div>
