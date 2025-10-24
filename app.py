@@ -49,6 +49,9 @@ from PIL import Image
 # ===========================
 # PASSWORD PROTECTION
 # ===========================
+# ===========================
+# PASSWORD PROTECTION
+# ===========================
 def check_password():
     """Returns True if user has entered correct password."""
     
@@ -71,10 +74,18 @@ def check_password():
         key="password"
     )
     
+    st.markdown("---")  # Horizontal line
+    
+    # Enter Button
+    if st.button("🔓 Enter", type="primary", use_container_width=True):
+        password_entered()
+        st.rerun()
+    
     if "password_correct" in st.session_state:
         st.error("❌ Incorrect password. Please try again.")
     
     return False
+
 
 if not check_password():
     st.stop()
