@@ -2,29 +2,35 @@ import streamlit as st
 import hmac
 
 def check_password():
-    """Returns True if user has entered correct password."""
+     """Returns True if user has entered correct password."""
     
     def password_entered():
-        """Checks whether password entered by user is correct."""
         if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
             st.session_state["password_correct"] = True
-            del st.session_state["password"]  # Don't store password
+            del st.session_state["password"]
         else:
             st.session_state["password_correct"] = False
 
-    # Return True if password is validated
     if st.session_state.get("password_correct", False):
         return True
 
-    # Show input for password
+    # Password Input Section
     st.markdown("### 🔐 AI_EchoMiner Access Control")
     st.markdown("**Enter your institutional access password to continue**")
+    
     st.text_input(
         "Access Password", 
         type="password", 
         on_change=password_entered, 
         key="password"
     )
+    
+    st.markdown("---")  # Horizontal line
+    
+    # Enter Button
+    if st.button("🔓 Enter", type="primary", use_container_width=True):
+        password_entered()
+        st.rerun()
     
     if "password_correct" in st.session_state:
         st.error("❌ Incorrect password. Please try again.")
