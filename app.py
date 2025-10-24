@@ -65,14 +65,21 @@ if not check_password():
 # ===========================
 
 # Display Logo at Top Center - Reduced Size
-col1, col2, col3 = st.columns([1, 2, 1])
-with col2:
-    try:
-        logo = Image.open("logo.png")
-        st.image(logo, width=250)
-    except FileNotFoundError:
-        st.warning("Logo file not found. Please add logo.png to repository.")
+# Display Logo at Top Center - Properly Centered
+st.markdown("""
+    <div style='text-align: center;'>
+        <img src='file:///logo.png' width='250'>
+    </div>
+""", unsafe_allow_html=True)
 
+# Alternative if logo.png is in repo root:
+try:
+    logo = Image.open("logo.png")
+    col1, col2, col3 = st.columns([1, 1.2, 1])
+    with col2:
+        st.image(logo, use_column_width=False, width=250)
+except FileNotFoundError:
+    st.warning("Logo file not found. Please add logo.png to repository.")
 # Header with CSS styling - CENTERED TITLE
 st.markdown("""
     <style>
