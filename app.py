@@ -36,6 +36,71 @@ if not check_password():
     st.stop()  # Don't continue if password check fails
 
 # ==================== REST OF YOUR APP CODE BELOW ====================
+import streamlit as st
+import hmac
+from echo_extractor import extract_echo_data
+import pandas as pd
+from datetime import datetime
+from PIL import Image
+
+# ===========================
+# PASSWORD PROTECTION
+# ===========================
+def check_password():
+    """Returns True if user has entered correct password."""
+    
+    def password_entered():
+        if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
+            st.session_state["password_correct"] = True
+            del st.session_state["password"]
+        else:
+            st.session_state["password_correct"] = False
+
+    if st.session_state.get("password_correct", False):
+        return True
+
+    st.markdown("### 🔐 AI_EchoMiner Access Control")
+    st.markdown("**Enter your institutional access password to continue**")
+    st.text_input(
+        "Access Password", 
+        type="password", 
+        on_change=password_entered, 
+        key="password"
+    )
+    
+    if "password_correct" in st.session_state:
+        st.error("❌ Incorrect password. Please try again.")
+    
+    return False
+
+if not check_password():
+    st.stop()
+
+# ===========================
+# MAIN APPLICATION
+# ===========================
+
+st.set_page_config(page_title="AI_EchoMiner", page_icon="🤖", layout="wide")
+
+# Display Logo at Top Center
+col1, col2, col3 = st.columns([1, 2, 1])
+with col2:
+    try:
+        logo = Image.open("logo.png")
+        st.image(logo, use_column_width=True)
+    except FileNotFoundError:
+        st.warning("Logo file not found. Please add logo.png to repository.")
+
+# Add some spacing
+st.markdown("<br>", unsafe_allow_html=True)
+
+# Header
+st.title("🤖 AI_EchoMiner")
+st.subheader("AI-Powered Automated Echocardiography Data Extraction")
+st.markdown("**JSS Academy of Higher Education & Research**")
+st.markdown("---")
+
+# Rest of your app code continues...
 
 import streamlit as st
 import pandas as pd
