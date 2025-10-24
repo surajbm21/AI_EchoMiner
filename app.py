@@ -1,6 +1,24 @@
 import streamlit as st
 import hmac
+from echo_extractor import extract_echo_data
+import pandas as pd
+from datetime import datetime
+from PIL import Image
+from pathlib import Path
+import io
 
+# ===========================
+# PAGE CONFIGURATION
+# ===========================
+st.set_page_config(
+    page_title="AI_EchoMiner",
+    page_icon="🤖",
+    layout="wide"
+)
+
+# ===========================
+# PASSWORD PROTECTION
+# ===========================
 def check_password():
     """Returns True if user has entered correct password."""
     
@@ -28,120 +46,35 @@ def check_password():
     
     return False
 
-
-# ==================== REST OF YOUR APP CODE BELOW ====================
-import streamlit as st
-import hmac
-from echo_extractor import extract_echo_data
-import pandas as pd
-from datetime import datetime
-from PIL import Image
-
-# ===========================
-# PASSWORD PROTECTION
-# ===========================
-# ===========================
-# PASSWORD PROTECTION
-# ===========================
-def check_password():
-    """Returns True if user has entered correct password."""
-    
-    def password_entered():
-        if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
-            st.session_state["password_correct"] = True
-            del st.session_state["password"]
-        else:
-            st.session_state["password_correct"] = False
-
-    if st.session_state.get("password_correct", False):
-        return True
-
-    st.markdown("### 🔐 AI_EchoMiner Access Control")
-    st.markdown("**Enter your institutional access password to continue**")
-    st.text_input(
-        "Access Password", 
-        type="password", 
-        on_change=password_entered, 
-        key="password"
-    )
-    
-    st.markdown("---")  # Horizontal line
-    
-    # Enter Button
-    if st.button("🔓 Enter", type="primary", use_container_width=True):
-        password_entered()
-        st.rerun()
-    
-    if "password_correct" in st.session_state:
-        st.error("❌ Incorrect password. Please try again.")
-    
-    return False
-
-
+# Check password before showing the app
 if not check_password():
     st.stop()
 
 # ===========================
-# MAIN APPLICATION
+# MAIN APPLICATION - HEADER
 # ===========================
-
-# st.set_page_config(page_title="AI_EchoMiner", page_icon="🤖", layout="wide")
 
 # Display Logo at Top Center
 col1, col2, col3 = st.columns([1, 2, 1])
 with col2:
     try:
         logo = Image.open("logo.png")
-        st.image(logo, use_container_width=True)  # ← Fixed parameter
+        st.image(logo, use_container_width=True)
     except FileNotFoundError:
         st.warning("Logo file not found. Please add logo.png to repository.")
 
-# Add some spacing
-# st.markdown("<br>", unsafe_allow_html=True)
-
-# Header
-# st.title("🤖 AI_EchoMiner")
-# st.subheader("AI-Powered Automated Echocardiography Data Extraction")
-# st.markdown("**JSS Academy of Higher Education & Research**")
-# st.markdown("---")
-
-# Rest of your app code continues...
-
-import streamlit as st
-import pandas as pd
-from pathlib import Path
-import io
-from datetime import datetime
-import os
-import sys
-
-# Import your existing extraction function
-from echo_extractor import extract_echo_data
-
-# Page configuration
-st.set_page_config(
-    page_title="AI EchoMiner",
-    page_icon="🏥",
-    layout="centered",
-    initial_sidebar_state="collapsed"
-)
-
-# Custom CSS for clean white background and centered design
+# Header with CSS styling
 st.markdown("""
     <style>
-    .main {
-        background-color: white;
-    }
-    .stApp {
-        max-width: 900px;
-        margin: 0 auto;
-        padding: 20px;
-    }
-    h1 {
-        color: #2c3e50;
+    .header-container {
         text-align: center;
         padding: 20px 0;
+    }
+    .header-title {
+        color: #2c3e50;
         font-size: 2.5em;
+        font-weight: bold;
+        margin: 20px 0;
     }
     .subtitle {
         text-align: center;
@@ -155,68 +88,20 @@ st.markdown("""
         font-size: 0.9em;
         margin-bottom: 40px;
     }
-    .upload-section {
-        border: 3px dashed #3498db;
-        border-radius: 15px;
-        padding: 40px;
-        text-align: center;
-        background-color: #f8f9fa;
-        margin: 30px 0;
-    }
-    .success-box {
-        background-color: #d4edda;
-        border: 2px solid #c3e6cb;
-        border-radius: 10px;
-        padding: 20px;
-        margin: 30px 0;
-        text-align: center;
-    }
-    .success-text {
-        color: #155724;
-        font-size: 24px;
-        font-weight: bold;
-        margin: 0;
-    }
-    .error-box {
-        background-color: #f8d7da;
-        border: 2px solid #f5c6cb;
-        border-radius: 10px;
-        padding: 20px;
-        margin: 20px 0;
-    }
-    .stButton>button {
-        width: 100%;
-        height: 60px;
-        font-size: 18px;
-        font-weight: bold;
-        border-radius: 10px;
-        background-color: #3498db;
-        color: white;
-    }
-    .stButton>button:hover {
-        background-color: #2980b9;
-    }
-    .footer {
-        text-align: center;
-        color: #95a5a6;
-        font-size: 12px;
-        padding: 30px 0;
-        margin-top: 50px;
-        border-top: 1px solid #ecf0f1;
-    }
     </style>
 """, unsafe_allow_html=True)
 
-# Header
-st.markdown("<h1>🏥 AI EchoMiner</h1>", unsafe_allow_html=True)
+st.markdown("<h1 class='header-title'>🏥 AI_EchoMiner</h1>", unsafe_allow_html=True)
 st.markdown("<p class='subtitle'>Automated Echocardiography Report Data Extraction Tool</p>", unsafe_allow_html=True)
 st.markdown("<p class='institute'>JSS Academy of Higher Education and Research, Mysuru</p>", unsafe_allow_html=True)
-st.markdown("<p class='institute'>This initiative is implemented as a part of DBT BUILDER Project, handled by JSS AHER, Mysore </p>", unsafe_allow_html=True)
+st.markdown("<p class='institute'>This initiative is implemented as a part of DBT BUILDER Project, handled by JSS AHER, Mysore</p>", unsafe_allow_html=True)
 
 st.markdown("---")
 
-# Instructions
-with st.expander("ℹ️ How to Use AI EchoMiner", expanded=False):
+# ===========================
+# INSTRUCTIONS
+# ===========================
+with st.expander("ℹ️ How to Use AI_EchoMiner", expanded=False):
     st.markdown("""
     **Steps:**
     1. Click on **Browse files** to select one or more echo report PDF files
@@ -230,31 +115,30 @@ with st.expander("ℹ️ How to Use AI EchoMiner", expanded=False):
     - Extracts 50+ echocardiography variables per report
     """)
 
-# File upload section
-st.markdown("<div class='upload-section'>", unsafe_allow_html=True)
+# ===========================
+# FILE UPLOAD SECTION
+# ===========================
 st.markdown("### 📁 Upload Echo Report PDF Files")
 uploaded_files = st.file_uploader(
-    "",
+    "Select one or more PDF files",
     type=['pdf'],
     accept_multiple_files=True,
-    help="Select one or more PDF files containing echocardiography reports",
-    label_visibility="collapsed"
+    help="Select one or more PDF files containing echocardiography reports"
 )
 
 if uploaded_files:
     st.success(f"✅ {len(uploaded_files)} file(s) uploaded successfully")
-    with st.expander("View uploaded files"):
-        for i, file in enumerate(uploaded_files, 1):
-            st.text(f"{i}. {file.name}")
 
-st.markdown("</div>", unsafe_allow_html=True)
-
-# Process button
+# ===========================
+# EXTRACTION BUTTON
+# ===========================
 col1, col2, col3 = st.columns([1, 2, 1])
 with col2:
     run_button = st.button("🚀 Extract Echo Data", type="primary", use_container_width=True)
 
-# Processing logic
+# ===========================
+# PROCESSING LOGIC
+# ===========================
 if run_button:
     if not uploaded_files:
         st.warning("⚠️ Please upload at least one PDF file before clicking Extract Data")
@@ -287,7 +171,6 @@ if run_button:
                 try:
                     df = extract_echo_data(str(temp_path))
                     if df is not None and not df.empty:
-                        # Add source filename to dataframe
                         df['Source_File'] = uploaded_file.name
                         all_dataframes.append(df)
                 except Exception as file_error:
@@ -307,12 +190,8 @@ if run_button:
                 df_final = pd.concat(all_dataframes, ignore_index=True)
                 total_reports = len(df_final)
                 
-                # Success message with exact count
-                st.markdown(f"""
-                    <div class='success-box'>
-                        <p class='success-text'>✅ Successfully Extracted {total_reports} Echo Report{'s' if total_reports != 1 else ''}</p>
-                    </div>
-                """, unsafe_allow_html=True)
+                # Success message
+                st.success(f"✅ Successfully Extracted {total_reports} Echo Report(s)")
                 
                 # Statistics
                 st.markdown("### 📊 Extraction Statistics")
@@ -322,10 +201,7 @@ if run_button:
                 with col2:
                     st.metric("Files Processed", len(all_dataframes))
                 with col3:
-                    # Calculate completeness of key fields
-                    key_fields = ['Name', 'Age / Gender', 'EF', 'FS']
-                    completeness = sum(df_final[field].notna().sum() for field in key_fields if field in df_final.columns) / (len(df_final) * len(key_fields)) * 100
-                    st.metric("Data Completeness", f"{completeness:.1f}%")
+                    st.metric("Variables Extracted", len(df_final.columns))
                 
                 # Data preview
                 st.markdown("### 📋 Extracted Data Preview")
@@ -336,7 +212,7 @@ if run_button:
                 
                 # Generate timestamp for filename
                 timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-                output_filename = f"JSSEchoMiner_Extracted_Data_{timestamp}.xlsx"
+                output_filename = f"AI_EchoMiner_Output_{timestamp}.xlsx"
                 
                 # Create Excel file in memory
                 output = io.BytesIO()
@@ -358,7 +234,7 @@ if run_button:
                             len(all_dataframes),
                             datetime.now().strftime("%Y-%m-%d"),
                             datetime.now().strftime("%H:%M:%S"),
-                            'JSSEchoMiner v1.0'
+                            'AI_EchoMiner v1.0'
                         ]
                     }
                     summary_df = pd.DataFrame(summary_data)
@@ -375,23 +251,11 @@ if run_button:
                     use_container_width=True
                 )
                 
-                st.success(f"✅ Ready to download! File: {output_filename}")
-                
             else:
-                st.markdown("""
-                    <div class='error-box'>
-                        <p style='color: #721c24; font-weight: bold;'>❌ No data could be extracted from the uploaded files</p>
-                        <p style='color: #721c24;'>Please check if the PDFs are in the correct format</p>
-                    </div>
-                """, unsafe_allow_html=True)
+                st.error("❌ No data could be extracted from the uploaded files. Please check the PDF format.")
         
         except Exception as e:
-            st.markdown(f"""
-                <div class='error-box'>
-                    <p style='color: #721c24; font-weight: bold;'>❌ Error during extraction</p>
-                    <p style='color: #721c24;'>{str(e)}</p>
-                </div>
-            """, unsafe_allow_html=True)
+            st.error(f"❌ Error during extraction: {str(e)}")
             st.exception(e)
         
         finally:
@@ -402,14 +266,16 @@ if run_button:
             except:
                 pass
 
-# Footer
+# ===========================
+# FOOTER
+# ===========================
 st.markdown("---")
 st.markdown("""
-    <div class='footer'>
-        <p><strong>AI EchoMiner v1.0</strong></p>
+    <div style='text-align: center; color: #7f8c8d; font-size: 12px; padding: 30px 0; margin-top: 50px; border-top: 1px solid #ecf0f1;'>
+        <p><strong>AI_EchoMiner v1.0</strong></p>
         <p>Developed at JSS Academy of Higher Education and Research, Mysuru</p>
         <p>This tool is conceptualized and visualized as a part of DBT-BUILDER Project, JSS AHER, Mysore funded by the Department of Biotechnology, Govt. of India.</p>
         <p>For research purposes only. Ensure compliance with institutional data policies.</p>
-        <p style='margin-top: 10px;'>© 2025 JSS Academy of Higher Education and Research</p>
+        <p style='margin-top: 10px; font-weight: bold;'>© 2025 JSS Academy of Higher Education and Research. All Rights Reserved.</p>
     </div>
 """, unsafe_allow_html=True)
