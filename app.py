@@ -87,7 +87,7 @@ col1, col2, col3 = st.columns([1, 2, 1])
 with col2:
     try:
         logo = Image.open("logo.png")
-        st.image(logo, use_column_width=True)
+        st.image(logo, use_container_width=True)  # ← Fixed parameter
     except FileNotFoundError:
         st.warning("Logo file not found. Please add logo.png to repository.")
 
