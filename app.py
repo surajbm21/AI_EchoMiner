@@ -92,13 +92,13 @@ with col2:
         st.warning("Logo file not found. Please add logo.png to repository.")
 
 # Add some spacing
-st.markdown("<br>", unsafe_allow_html=True)
+# st.markdown("<br>", unsafe_allow_html=True)
 
 # Header
-st.title("🤖 AI_EchoMiner")
-st.subheader("AI-Powered Automated Echocardiography Data Extraction")
-st.markdown("**JSS Academy of Higher Education & Research**")
-st.markdown("---")
+# st.title("🤖 AI_EchoMiner")
+# st.subheader("AI-Powered Automated Echocardiography Data Extraction")
+# st.markdown("**JSS Academy of Higher Education & Research**")
+# st.markdown("---")
 
 # Rest of your app code continues...
 
