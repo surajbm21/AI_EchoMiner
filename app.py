@@ -17,9 +17,6 @@ st.set_page_config(
 )
 
 # ===========================
-# PASSWORD PROTECTION
-# ===========================
-# ===========================
 # PASSWORD HELPER FUNCTION
 # ===========================
 def check_password_on_enter(password_input):
@@ -59,33 +56,32 @@ def check_password():
     
     return False
 
+# ===== CRITICAL: CHECK PASSWORD BEFORE SHOWING APP =====
+if not check_password():
+    st.stop()
 
 # ===========================
 # MAIN APPLICATION - HEADER
 # ===========================
 
-# Display Logo at Top Center
 # Display Logo at Top Center - Reduced Size
 col1, col2, col3 = st.columns([1, 2, 1])
 with col2:
     try:
         logo = Image.open("logo.png")
-        st.image(logo, width=250)  # Fixed width of 250px (instead of full container)
+        st.image(logo, width=250)
     except FileNotFoundError:
         st.warning("Logo file not found. Please add logo.png to repository.")
 
-# Header with CSS styling
+# Header with CSS styling - CENTERED TITLE
 st.markdown("""
     <style>
-    .header-container {
-        text-align: center;
-        padding: 20px 0;
-    }
     .header-title {
         color: #2c3e50;
         font-size: 2.5em;
         font-weight: bold;
         margin: 20px 0;
+        text-align: center;
     }
     .subtitle {
         text-align: center;
