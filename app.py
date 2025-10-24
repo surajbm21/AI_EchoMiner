@@ -19,6 +19,18 @@ st.set_page_config(
 # ===========================
 # PASSWORD PROTECTION
 # ===========================
+# ===========================
+# PASSWORD HELPER FUNCTION
+# ===========================
+def check_password_on_enter(password_input):
+    """Check password when Enter key is pressed in text input."""
+    if password_input and hmac.compare_digest(password_input, "JSSEcho2025"):
+        st.session_state["password_correct"] = True
+        st.rerun()
+
+# ===========================
+# PASSWORD PROTECTION
+# ===========================
 def check_password():
     """Returns True if user has entered correct password."""
     
@@ -31,7 +43,8 @@ def check_password():
     password_input = st.text_input(
         "Access Password", 
         type="password", 
-        key="password_input"
+        key="password_input",
+        on_change=lambda: check_password_on_enter(password_input)
     )
     
     st.markdown("---")
@@ -46,9 +59,6 @@ def check_password():
     
     return False
 
-# Check password before showing the app
-if not check_password():
-    st.stop()
 
 # ===========================
 # MAIN APPLICATION - HEADER
