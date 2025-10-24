@@ -11,7 +11,7 @@ from echo_extractor import extract_echo_data
 
 # Page configuration
 st.set_page_config(
-    page_title="JSSEchoMiner",
+    page_title="AI EchoMiner",
     page_icon="🏥",
     layout="centered",
     initial_sidebar_state="collapsed"
@@ -99,7 +99,7 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Header
-st.markdown("<h1>🏥 JSSEchoMiner</h1>", unsafe_allow_html=True)
+st.markdown("<h1>🏥 AI EchoMiner</h1>", unsafe_allow_html=True)
 st.markdown("<p class='subtitle'>Automated Echocardiography Report Data Extraction Tool</p>", unsafe_allow_html=True)
 st.markdown("<p class='institute'>JSS Academy of Higher Education and Research, Mysuru</p>", unsafe_allow_html=True)
 
