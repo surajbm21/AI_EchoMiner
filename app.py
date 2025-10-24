@@ -77,7 +77,7 @@ try:
     logo = Image.open("logo.png")
     col1, col2, col3 = st.columns([1, 1.2, 1])
     with col2:
-        st.image(logo, use_column_width=False, width=250)
+        st.image(logo, use_container_width=False, width=250)
 except FileNotFoundError:
     st.warning("Logo file not found. Please add logo.png to repository.")
 # Header with CSS styling - CENTERED TITLE
