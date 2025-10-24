@@ -141,7 +141,7 @@ st.markdown("""
 st.markdown("<h1>🏥 AI EchoMiner</h1>", unsafe_allow_html=True)
 st.markdown("<p class='subtitle'>Automated Echocardiography Report Data Extraction Tool</p>", unsafe_allow_html=True)
 st.markdown("<p class='institute'>JSS Academy of Higher Education and Research, Mysuru</p>", unsafe_allow_html=True)
-st.markdown("<p class='institute'>This initiative is implemented as a part of DBT BUILDER Project, handled by JSS AHER </p>", unsafe_allow_html=True)
+st.markdown("<p class='institute'>This initiative is implemented as a part of DBT BUILDER Project, handled by JSS AHER, Mysore </p>", unsafe_allow_html=True)
 
 st.markdown("---")
 
