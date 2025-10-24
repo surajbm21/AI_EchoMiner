@@ -1,4 +1,43 @@
 import streamlit as st
+import hmac
+
+def check_password():
+    """Returns True if user has entered correct password."""
+    
+    def password_entered():
+        """Checks whether password entered by user is correct."""
+        if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
+            st.session_state["password_correct"] = True
+            del st.session_state["password"]  # Don't store password
+        else:
+            st.session_state["password_correct"] = False
+
+    # Return True if password is validated
+    if st.session_state.get("password_correct", False):
+        return True
+
+    # Show input for password
+    st.markdown("### 🔐 AI_EchoMiner Access Control")
+    st.markdown("**Enter your institutional access password to continue**")
+    st.text_input(
+        "Access Password", 
+        type="password", 
+        on_change=password_entered, 
+        key="password"
+    )
+    
+    if "password_correct" in st.session_state:
+        st.error("❌ Incorrect password. Please try again.")
+    
+    return False
+
+# Check password before showing the app
+if not check_password():
+    st.stop()  # Don't continue if password check fails
+
+# ==================== REST OF YOUR APP CODE BELOW ====================
+
+import streamlit as st
 import pandas as pd
 from pathlib import Path
 import io
