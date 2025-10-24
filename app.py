@@ -4,36 +4,27 @@ import hmac
 def check_password():
     """Returns True if user has entered correct password."""
     
-    def password_entered():
-        if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
-            st.session_state["password_correct"] = True
-            del st.session_state["password"]
-        else:
-            st.session_state["password_correct"] = False
-
     if st.session_state.get("password_correct", False):
         return True
 
-    # Password Input Section
     st.markdown("### 🔐 AI_EchoMiner Access Control")
     st.markdown("**Enter your institutional access password to continue**")
     
-    st.text_input(
+    password_input = st.text_input(
         "Access Password", 
         type="password", 
-        on_change=password_entered, 
-        key="password"
+        key="password_input"
     )
     
-    st.markdown("---")  # Horizontal line
+    st.markdown("---")
     
     # Enter Button
     if st.button("🔓 Enter", type="primary", use_container_width=True):
-        password_entered()
-        st.rerun()
-    
-    if "password_correct" in st.session_state:
-        st.error("❌ Incorrect password. Please try again.")
+        if hmac.compare_digest(password_input, "JSSEcho2025"):
+            st.session_state["password_correct"] = True
+            st.rerun()
+        else:
+            st.error("❌ Incorrect password. Please try again.")
     
     return False
 
