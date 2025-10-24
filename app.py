@@ -80,7 +80,7 @@ if not check_password():
 # MAIN APPLICATION
 # ===========================
 
-st.set_page_config(page_title="AI_EchoMiner", page_icon="🤖", layout="wide")
+# st.set_page_config(page_title="AI_EchoMiner", page_icon="🤖", layout="wide")
 
 # Display Logo at Top Center
 col1, col2, col3 = st.columns([1, 2, 1])
