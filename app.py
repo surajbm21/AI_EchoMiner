@@ -2,7 +2,7 @@ import streamlit as st
 import hmac
 
 def check_password():
-     """Returns True if user has entered correct password."""
+    """Returns True if user has entered correct password."""
     
     def password_entered():
         if hmac.compare_digest(st.session_state["password"], "JSSEcho2025"):
@@ -37,9 +37,6 @@ def check_password():
     
     return False
 
-# Check password before showing the app
-if not check_password():
-    st.stop()  # Don't continue if password check fails
 
 # ==================== REST OF YOUR APP CODE BELOW ====================
 import streamlit as st
